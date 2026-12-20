@@ -12,10 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.13
-      - name: Unzip & Build Debug APK
+      - name: Unzip, Fix & Build APK
         run: |
           ZIP=$(ls -t *.zip | head -n 1)
           unzip -oq "$ZIP" -d src
+          sed -i 's/FileInfoLoader.load(this, uri)/FileInfoLoader.load(this@PlayerActivity, uri)/g' src/NovaPlayer/app/src/main/java/com/nova/player/player/PlayerActivity.kt
           cd src/NovaPlayer
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
